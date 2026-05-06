@@ -1,0 +1,6 @@
+{
+  "name": "Virtual Gamepad Server",
+  "description": "A web-based multi-device virtual gamepad system pointing to a local Python backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

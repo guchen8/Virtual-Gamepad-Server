@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Virtual Gamepad</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"></script>
+</head>
+<body>
+    <div id="start-overlay">
+        <button id="start-btn">点击进入全屏手柄/Click to Start</button>
+    </div>
+
+    <div id="gamepad-container">
+        <div class="controller-base">
+            <!-- Triggers -->
+            <div class="triggers-container">
+                <div class="slider-wrapper configurable-control" data-config-key="lt-trigger" data-config-label="LT Trigger" data-sensitivity-target="lt">
+                    <span>LT — Left Trigger</span>
+                    <input type="range" id="lt-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+                <div class="slider-wrapper configurable-control" data-config-key="rt-trigger" data-config-label="RT Trigger" data-sensitivity-target="rt">
+                    <span>RT — Right Trigger</span>
+                    <input type="range" id="rt-slider" min="0" max="1" step="0.01" value="0">
+                </div>
+            </div>
+
+            <div class="pad-body">
+                <!-- Left Side -->
+                <div class="left-side">
+                    <div class="dpad configurable-control" data-config-key="dpad" data-config-label="D-Pad">
+                        <button class="btn-dpad up" data-btn="UP"></button>
+                        <button class="btn-dpad right" data-btn="RIGHT"></button>
+                        <button class="btn-dpad down" data-btn="DOWN"></button>
+                        <button class="btn-dpad left" data-btn="LEFT"></button>
+                        <div class="dpad-center"></div>
+                    </div>
+                    
+                    <div id="left-stick-zone" class="stick-zone configurable-control" data-config-key="left-stick" data-config-label="Left Stick" data-sensitivity-target="left-stick"></div>
+                </div>
+
+                <!-- Center -->
+                <div class="center-area">
+                    <button id="settings-toggle" class="settings-button" type="button" aria-label="打开设置面板">SET</button>
+                    <div class="shoulder-buttons">
+                        <button class="btn-shoulder configurable-control" data-config-key="lb" data-config-label="LB" data-btn="LB">LB</button>
+                        <button class="btn-shoulder configurable-control" data-config-key="rb" data-config-label="RB" data-btn="RB">RB</button>
+                    </div>
+                    <div class="menu-buttons">
+                        <button class="btn-menu configurable-control" data-config-key="select" data-config-label="SELECT" data-btn="BACK">SELECT</button>
+                        <button class="btn-menu configurable-control" data-config-key="start" data-config-label="START" data-btn="START">START</button>
+                        <button id="fullscreen-toggle" class="btn-menu fullscreen-button" type="button">FULL</button>
+                    </div>
+                </div>
+
+                <!-- Right Side -->
+                <div class="right-side">
+                    <div class="abxy">
+                        <button class="btn-action y-btn configurable-control" data-config-key="btn-y" data-config-label="Y" data-btn="Y">Y</button>
+                        <button class="btn-action b-btn configurable-control" data-config-key="btn-b" data-config-label="B" data-btn="B">B</button>
+                        <button class="btn-action a-btn configurable-control" data-config-key="btn-a" data-config-label="A" data-btn="A">A</button>
+                        <button class="btn-action x-btn configurable-control" data-config-key="btn-x" data-config-label="X" data-btn="X">X</button>
+                    </div>
+                    
+                    <div id="right-stick-zone" class="stick-zone configurable-control" data-config-key="right-stick" data-config-label="Right Stick" data-sensitivity-target="right-stick"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <aside id="settings-panel" aria-hidden="true">
+        <div class="settings-card">
+            <div class="settings-header" id="settings-drag-handle">
+                <h2>按键自定义</h2>
+                <button id="settings-close" type="button" aria-label="关闭设置面板">关闭</button>
+            </div>
+            <div class="selected-control">
+                当前选中：<strong id="selected-control-name">未选择</strong>
+            </div>
+            <label class="settings-field">
+                <span>大小</span>
+                <input type="range" id="size-control" min="0.6" max="1.8" step="0.05" value="1">
+                <output id="size-value">100%</output>
+            </label>
+            <label class="settings-field">
+                <span>灵敏度</span>
+                <input type="range" id="sensitivity-control" min="0.2" max="2" step="0.05" value="1">
+                <output id="sensitivity-value">100%</output>
+            </label>
+            <div class="settings-actions">
+                <button id="save-layout" type="button">保存配置</button>
+                <button id="load-layout" type="button">加载配置</button>
+                <button id="reset-selected" type="button">重置当前</button>
+                <button id="reset-layout" type="button">重置全部</button>
+            </div>
+        </div>
+    </aside>
+    <script src="/static/script.js"></script>
+</body>
+</html>
